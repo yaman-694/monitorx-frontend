@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MonitorX — Node.js process manager with built-in clustering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="mark"></span><b>monitor</b><span class="grad-text">x</span></a>
+    <div class="nav-links">
+      <a href="#run">How it works</a>
+      <a href="#config">Config</a>
+      <a href="#commands">Commands</a>
+    </div>
+    <div class="nav-right">
+      <a class="btn btn-ghost" href="https://github.com/yaman-694/monitorx" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.4 18 4.7 18 4.7c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-primary" href="#run">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Open source · zero-config clustering</span>
+      <h1>
+        <span class="line">Run, monitor &amp;</span>
+        <span class="line"><span class="grad-text">scale Node.js</span></span>
+        <span class="line">from one command.</span>
+      </h1>
+      <p class="hero-sub">
+        MonitorX is a lightweight process manager with a built-in cluster mode.
+        <b>Share a port across N workers</b> with zero code changes — plus live logs,
+        auto-restart, and state that survives a daemon restart.
+      </p>
+
+      <div class="install">
+        <span class="dollar">$</span>
+        <code>npm i -g monitorx</code>
+        <button class="copy" data-copy="npm i -g monitorx" aria-label="Copy install command">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span class="copy-label">copy</span>
+        </button>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#run">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Watch it run
+        </a>
+        <a class="btn" href="#config">Read the docs</a>
+      </div>
+
+      <div class="hero-meta">
+        <span class="m"><span class="dot"></span>Cluster mode built in</span>
+        <span class="m"><span class="dot"></span>Auto crash-recovery</span>
+        <span class="m"><span class="dot"></span>MIT licensed</span>
+      </div>
+    </div>
+
+    <!-- hero schematic -->
+    <div class="hero-vis">
+      <div class="dotgrid"></div>
+      <svg class="hero-schema" viewBox="0 0 480 440" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%">
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff4d00"/><stop offset="1" stop-color="#ffb02e"/>
+          </linearGradient>
+          <linearGradient id="hgline" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff4d00"/><stop offset="1" stop-color="#ffb02e"/>
+          </linearGradient>
+        </defs>
+
+        <!-- connector curves -->
+        <g fill="none" stroke="rgba(255,122,24,0.22)" stroke-width="1.5">
+          <path id="c1" d="M150 220 C 210 220, 230 96, 320 96"/>
+          <path id="c2" d="M150 220 C 215 220, 235 220, 320 220"/>
+          <path id="c3" d="M150 220 C 210 220, 230 344, 320 344"/>
+        </g>
+        <g fill="none" stroke="url(#hgline)" stroke-width="2" stroke-dasharray="6 10" stroke-linecap="round" class="heroflow">
+          <path d="M150 220 C 210 220, 230 96, 320 96"/>
+          <path d="M150 220 C 215 220, 235 220, 320 220"/>
+          <path d="M150 220 C 210 220, 230 344, 320 344"/>
+        </g>
+
+        <!-- moving packets -->
+        <circle r="3.6" fill="#ffb02e"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#c1"/></animateMotion></circle>
+        <circle r="3.6" fill="#ff7a18"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#c2"/></animateMotion></circle>
+        <circle r="3.6" fill="#ffb02e"><animateMotion dur="2.0s" repeatCount="indefinite"><mpath href="#c3"/></animateMotion></circle>
+
+        <!-- daemon node -->
+        <g class="float-a">
+          <rect x="40" y="186" width="110" height="68" rx="13" fill="rgba(255,77,0,0.12)" stroke="rgba(255,122,24,0.45)"/>
+          <rect x="54" y="200" width="26" height="26" rx="7" fill="url(#hg)"/>
+          <text x="90" y="210" fill="#f7f1e8" font-family="JetBrains Mono" font-size="12" font-weight="700">daemon</text>
+          <text x="90" y="224" fill="#9a8f80" font-family="JetBrains Mono" font-size="9">.sock</text>
+          <circle cx="61" cy="240" r="3" fill="#ffb02e"/>
+          <text x="72" y="244" fill="#ffd9a0" font-family="JetBrains Mono" font-size="9">:3000</text>
+        </g>
+
+        <!-- worker nodes -->
+        <g class="float-b">
+          <rect x="320" y="68" width="120" height="56" rx="11" fill="#1b1611" stroke="rgba(255,244,230,0.14)"/>
+          <text x="334" y="92" fill="#f7f1e8" font-family="JetBrains Mono" font-size="12" font-weight="700">api</text>
+          <circle cx="426" cy="86" r="3.5" fill="#ffb02e"/>
+          <text x="334" y="108" fill="#6b6256" font-family="JetBrains Mono" font-size="9">fork · 12340</text>
+        </g>
+        <g class="float-c">
+          <rect x="320" y="192" width="120" height="56" rx="11" fill="#1b1611" stroke="rgba(255,244,230,0.14)"/>
+          <text x="334" y="216" fill="#f7f1e8" font-family="JetBrains Mono" font-size="12" font-weight="700">worker</text>
+          <circle cx="426" cy="210" r="3.5" fill="#ffb02e"/>
+          <text x="334" y="232" fill="#6b6256" font-family="JetBrains Mono" font-size="9">cluster · 12341</text>
+        </g>
+        <g class="float-b">
+          <rect x="320" y="316" width="120" height="56" rx="11" fill="#1b1611" stroke="rgba(255,244,230,0.14)"/>
+          <text x="334" y="340" fill="#f7f1e8" font-family="JetBrains Mono" font-size="12" font-weight="700">worker</text>
+          <circle cx="426" cy="334" r="3.5" fill="#ffb02e"/>
+          <text x="334" y="356" fill="#6b6256" font-family="JetBrains Mono" font-size="9">cluster · 12342</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== COMMAND RUNNER ===================== -->
+<section class="section" id="run">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Live session</span>
+      <h2>Watch MonitorX <span class="grad-text">run your commands</span></h2>
+      <p>Start the daemon, spin up a fork, scale a cluster, list everything, and tail logs — all from a single CLI. This is a real session, looping.</p>
+    </div>
+    <div class="term reveal">
+      <div class="term-bar">
+        <span class="tl"><i></i><i></i><i></i></span>
+        <span class="title"><b>zsh</b> — monitorx</span>
+      </div>
+      <div class="term-body" id="termBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONFIG ===================== -->
+<section class="section" id="config">
+  <div class="wrap split">
+    <div class="code-card reveal">
+      <div class="term-bar">
+        <span class="tl"><i></i><i></i><i></i></span>
+        <span class="title"><b>monitorx.config.js</b></span>
+      </div>
+<pre><span class="tok-kw">module</span><span class="tok-punc">.</span><span class="tok-key">exports</span> <span class="tok-punc">=</span> <span class="tok-punc">{</span>
+  <span class="tok-key">processes</span><span class="tok-punc">:</span> <span class="tok-punc">[</span>
+    <span class="tok-punc">{</span>
+      <span class="tok-key">name</span><span class="tok-punc">:</span> <span class="tok-str">'server'</span><span class="tok-punc">,</span>
+      <span class="tok-key">script</span><span class="tok-punc">:</span> <span class="tok-str">'node process1/src/server.js'</span><span class="tok-punc">,</span>
+    <span class="tok-punc">}</span><span class="tok-punc">,</span>
+    <span class="tok-punc">{</span>
+      <span class="tok-key">name</span><span class="tok-punc">:</span> <span class="tok-str">'server2'</span><span class="tok-punc">,</span>
+      <span class="tok-key">script</span><span class="tok-punc">:</span> <span class="tok-str">'node process2/src/server.js'</span><span class="tok-punc">,</span>
+      <span class="tok-key">instances</span><span class="tok-punc">:</span> <span class="tok-num">2</span><span class="tok-punc">,</span>   <span class="tok-com">// → cluster of 2</span>
+    <span class="tok-punc">}</span>
+  <span class="tok-punc">]</span>
+<span class="tok-punc">}</span></pre>
+    </div>
+
+    <div class="config-copy reveal">
+      <span class="eyebrow">One file, every process</span>
+      <h2 style="font-size:clamp(28px,3.8vw,42px);line-height:1.05;letter-spacing:-0.02em;margin:16px 0 14px;">Declare it once.<br/><span class="grad-text">monitorx start</span> does the rest.</h2>
+      <p style="color:var(--muted);font-size:17px;max-width:480px;">Drop a <code class="mono" style="color:var(--o-soft)">monitorx.config.js</code> in your project root and every process boots with the right name, script, and worker count.</p>
+
+      <div class="feat-list">
+        <div class="feat">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span>
+          <div><h4 class="mono">name</h4><p>The identifier shown in <span class="mono" style="color:var(--o-soft)">monitorx ls</span>, logs, and every command.</p></div>
+        </div>
+        <div class="feat">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6 8 6-8 6z"/></svg></span>
+          <div><h4 class="mono">script</h4><p>The shell command to run — e.g. <span class="mono" style="color:var(--o-soft)">node src/app.js</span>.</p></div>
+        </div>
+        <div class="feat">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+          <div><h4 class="mono">instances</h4><p>Any value &gt; 1 enables cluster mode — N workers share one port, round-robin.</p></div>
+        </div>
+      </div>
+
+      <div class="install" style="margin-top:30px;max-width:300px;">
+        <span class="dollar">$</span>
+        <code>monitorx start</code>
+        <button class="copy" data-copy="monitorx start" aria-label="Copy command">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span class="copy-label">copy</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVER SPIN-UP ===================== -->
+<section class="section" id="boot">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Lifecycle</span>
+      <h2>A server, <span class="grad-text">spinning up</span></h2>
+      <p>Fork → boot → listen → online. MonitorX assigns the PID, tracks CPU and memory live, and restarts it automatically if it crashes.</p>
+    </div>
+    <div class="stage reveal" id="stageBoot">
+      <div class="dotgrid"></div>
+      <button class="replay" aria-label="Replay animation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        Replay
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMMANDS ===================== -->
+<section class="section" id="commands">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">CLI reference</span>
+      <h2>Every command you need</h2>
+      <p>Eight verbs, target anything by name or by ID. Run <span class="mono" style="color:var(--o-soft)">monitorx help &lt;cmd&gt;</span> for details.</p>
+    </div>
+    <div class="cmd-grid reveal">
+      <div class="cmd-cell">
+        <div class="ch"><code>start</code><span class="kbd">-i -n</span></div>
+        <p>Start a script, a config file, or a stopped process. Add <span class="mono">-i 4</span> for a cluster.</p>
+        <div class="ex"><b>$</b> monitorx start server.js -n api -i 4</div>
+      </div>
+      <div class="cmd-cell">
+        <div class="ch"><code>stop</code></div>
+        <p>Stop a running process or every worker in a cluster — by name or ID.</p>
+        <div class="ex"><b>$</b> monitorx stop api</div>
+      </div>
+      <div class="cmd-cell">
+        <div class="ch"><code>restart</code></div>
+        <p>Gracefully restart a process or a whole named cluster.</p>
+        <div class="ex"><b>$</b> monitorx restart 2</div>
+      </div>
+      <div class="cmd-cell">
+        <div class="ch"><code>delete</code></div>
+        <p>Stop and remove processes from the registry entirely.</p>
+        <div class="ex"><b>$</b> monitorx delete api</div>
+      </div>
+      <div class="cmd-cell">
+        <div class="ch"><code>ls</code></div>
+        <p>List every process with PID, mode, status, uptime, CPU and memory.</p>
+        <div class="ex"><b>$</b> monitorx ls</div>
+      </div>
+      <div class="cmd-cell">
+        <div class="ch"><code>logs</code></div>
+        <p>Stream live output from all processes or a single worker by ID.</p>
+        <div class="ex"><b>$</b> monitorx logs 3</div>
+      </div>
+      <div class="cmd-cell">
+        <div class="ch"><code>monitorx-daemon</code></div>
+        <p>The background daemon that manages your apps. Keep it running.</p>
+        <div class="ex"><b>$</b> monitorx-daemon</div>
+      </div>
+      <div class="cmd-cell">
+        <div class="ch"><code>help</code></div>
+        <p>Show all commands, or detailed help for a single command.</p>
+        <div class="ex"><b>$</b> monitorx help start</div>
+      </div>
+      <div class="cmd-cell" style="display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 140% at 100% 0%, rgba(255,77,0,0.12), transparent 60%), linear-gradient(180deg, var(--bg-1), var(--bg));border-color:rgba(255,122,24,0.3);">
+        <div class="ch"><code class="grad-text" style="font-size:15px;">State persists</code></div>
+        <p>Running processes are saved to <span class="mono" style="color:var(--o-soft)">~/.monitorx/</span> and relaunch automatically when the daemon restarts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA + FOOTER ===================== -->
+<section class="section" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <span class="eyebrow" style="justify-content:center;">Install in seconds</span>
+      <h2>Ship Node.js processes that <span class="grad-text">never go dark.</span></h2>
+      <p>Free and open source. One global install gives you the CLI and the daemon.</p>
+      <div class="install" style="margin:0 auto 22px;max-width:320px;">
+        <span class="dollar">$</span>
+        <code>npm i -g monitorx</code>
+        <button class="copy" data-copy="npm i -g monitorx" aria-label="Copy install command">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span class="copy-label">copy</span>
+        </button>
+      </div>
+      <div class="row">
+        <a class="btn btn-primary" href="https://github.com/yaman-694/monitorx" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.4 18 4.7 18 4.7c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></svg>
+          Star on GitHub
+        </a>
+        <a class="btn" href="https://www.npmjs.com/package/monitorx" target="_blank" rel="noopener">View on npm</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="left"><span class="brand"><span class="mark"></span><b>monitor</b><span class="grad-text">x</span></span><span style="margin-left:8px;">© 2026 · MIT License</span></div>
+    <div class="foot-links">
+      <a href="https://github.com/yaman-694/monitorx" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/monitorx" target="_blank" rel="noopener">npm</a>
+      <a href="#commands">Docs</a>
+      <a href="#run">Demo</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/terminal.js"></script>
+<script src="js/diagrams.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
